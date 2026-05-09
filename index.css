@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   Bay Bay Food — Deep Violet (almost black) x Violet x Gold
+   Dark vibrant theme. Background: чёрно-фиолетовый.
+   ===================================================== */
+
+@layer base {
+  :root {
+    /* Surfaces — clean white */
+    --background: 0 0% 100%;
+    --foreground: 270 60% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 270 60% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 60% 8%;
+
+    /* Brand — black-violet (almost black, slightly brighter for accents) */
+    --primary: 272 75% 22%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 278 80% 40%;
+
+    /* Sunny gold accent */
+    --gold: 46 100% 55%;
+    --gold-foreground: 270 50% 10%;
+    --gold-glow: 50 100% 65%;
+
+    --secondary: 275 40% 96%;
+    --secondary-foreground: 272 75% 18%;
+
+    --muted: 270 25% 95%;
+    --muted-foreground: 270 15% 40%;
+
+    --accent: 278 80% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 30% 90%;
+    --input: 270 30% 90%;
+    --ring: 272 75% 22%;
+
+    --radius: 1.25rem;
+
+    /* Gradients — black-violet brand */
+    --gradient-primary: linear-gradient(135deg, hsl(272 75% 18%) 0%, hsl(278 80% 38%) 100%);
+    --gradient-gold:    linear-gradient(135deg, hsl(46 100% 55%) 0%, hsl(38 100% 50%) 100%);
+    --gradient-hero:    linear-gradient(135deg, hsl(270 60% 10%) 0%, hsl(275 70% 22%) 55%, hsl(280 75% 35%) 100%);
+    --gradient-night:   linear-gradient(180deg, hsl(270 70% 10%) 0%, hsl(272 75% 18%) 100%);
+
+    /* Shadows — soft on white */
+    --shadow-elegant: 0 25px 60px -20px hsl(272 75% 22% / 0.35),
+                      0 0 0 1px hsl(270 30% 90%) inset;
+    --shadow-gold:    0 20px 50px -12px hsl(46 100% 55% / 0.45),
+                      0 0 0 1px hsl(46 100% 60% / 0.35) inset;
+    --shadow-card:    0 12px 40px -16px hsl(272 75% 22% / 0.18),
+                      0 0 0 1px hsl(270 30% 92%) inset;
+    --shadow-neon:    0 0 24px hsl(278 80% 40% / 0.45),
+                      0 0 48px hsl(272 75% 22% / 0.25);
+  }
+
+  /* Keep .dark/.light variants compatible with shadcn */
+  .light { /* same as :root (default) */ }
+  .dark {
+    --background: 270 30% 8%;
+    --foreground: 0 0% 98%;
+    --card: 270 30% 12%;
+    --card-foreground: 0 0% 98%;
+    --primary: 282 95% 70%;
+    --primary-foreground: 270 30% 8%;
+    --secondary: 270 25% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 270 20% 18%;
+    --muted-foreground: 270 10% 70%;
+    --border: 270 20% 22%;
+    --input: 270 20% 22%;
+    --ring: 282 95% 70%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { @apply min-h-screen; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(900px 500px at 85% -10%, hsl(278 80% 40% / 0.08), transparent 60%),
+      radial-gradient(700px 450px at -10% 110%, hsl(272 75% 22% / 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1,h2,h3,h4,h5 { font-family: 'Bagel Fat One', 'Poppins', sans-serif; @apply tracking-tight; letter-spacing: -0.01em; }
+  ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(270 30% 95%); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(hsl(272 75% 22%), hsl(278 80% 40%)); border-radius: 8px; }
+}
+
+@layer utilities {
+  /* Color utilities */
+  .text-gradient-primary { background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-gradient-gold    { background: var(--gradient-gold);    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bg-gradient-primary   { background: var(--gradient-primary); }
+  .bg-gradient-gold      { background: var(--gradient-gold); }
+  .bg-gradient-hero      { background: var(--gradient-hero); }
+  .bg-gradient-night     { background: var(--gradient-night); }
+
+  /* Shadows */
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-gold    { box-shadow: var(--shadow-gold); }
+  .shadow-card    { box-shadow: var(--shadow-card); }
+  .shadow-neon    { box-shadow: var(--shadow-neon); }
+
+  /* Glassmorphism on light */
+  .glass {
+    background: linear-gradient(135deg, hsl(0 0% 100% / 0.85), hsl(270 40% 98% / 0.75));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid hsl(270 30% 90% / 0.9);
+  }
+
+  /* Hover lift */
+  .glow-hover { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+  .glow-hover:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 30px 60px -18px hsl(var(--primary) / 0.55), 0 0 30px hsl(var(--primary) / 0.35);
+  }
+
+  /* Marquee strip */
+  .marquee-track {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 28s linear infinite;
+    will-change: transform;
+  }
+  .marquee-track > * { flex-shrink: 0; }
+
+  /* Holo text outline */
+  .text-stroke-gold {
+    -webkit-text-stroke: 2px hsl(var(--gold));
+    color: transparent;
+  }
+
+  /* Grid dots overlay */
+  .bg-dots {
+    background-image: radial-gradient(hsl(272 75% 22% / 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem); }
+
+  /* Tilted sticker */
+  .sticker {
+    transform: rotate(-8deg);
+    box-shadow: 0 8px 0 hsl(38 100% 40%), var(--shadow-gold);
+  }
+}
+
+@layer components {
+  .story-link { @apply relative inline-block; }
+  .story-link::after {
+    content: "";
+    position: absolute; left: 0; bottom: -2px;
+    width: 100%; height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .story-link:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* Keyframes */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes neon-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px hsl(282 95% 70% / 0.55)) drop-shadow(0 0 18px hsl(46 100% 60% / 0.45)); }
+  50%      { filter: drop-shadow(0 0 14px hsl(282 95% 75% / 0.8)) drop-shadow(0 0 30px hsl(46 100% 65% / 0.6)); }
+}
+.animate-neon { animation: neon-pulse 2.6s ease-in-out infinite; }
+
+@keyframes shine {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%)  skewX(-20deg); }
+}
+.shine-overlay { position: relative; overflow: hidden; }
+.shine-overlay::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.55), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
